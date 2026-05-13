@@ -57,10 +57,17 @@ def compute_spheres_helper(mesh: Trimesh, command: list[str],method) -> list[Sph
 
         output_file = input_path.parent / (input_path.stem + f'-{method}.sph')
         # print(command)
+
+        command_str = ' '.join(command + [str(input_path)])
+        print(f'Running command: {command_str}')
+
         sphere_output = run(command + [str(input_path)], capture_output=True)
 
     if sphere_output.returncode != 0:
         raise RuntimeError(f"Failed to create spheres for mesh. Mesh is probably invalid. {sphere_output.stdout}")
+
+    if not output_file.exists():
+        raise RuntimeError(f"Failed to create spheres for mesh. Output file was not produced. {sphere_output.stdout.decode() if isinstance(sphere_output.stdout, bytes) else sphere_output.stdout}")
 
     low_bounds, high_bounds = mesh.bounds
     offset = (high_bounds + low_bounds) / 2
