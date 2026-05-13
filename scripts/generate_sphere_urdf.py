@@ -49,13 +49,16 @@ def main(
         #     int(mesh.mesh.volume * 10000 * volume_heuristic_ratio), branch
         #     ) if use_volume_heuristic else branch
 
-        center, radius = minimum_nsphere(mesh.mesh.vertices)
-        vr = Sphere(radius, center).volume / mesh.mesh.volume
-        branch_value = min(int(vr * volume_heuristic_ratio), branch)
+        branch_value = branch
 
-        key = mesh.name.split(":")[0]
-        if key in kwargs:
-            branch_value = int(kwargs[key] * branch_value)
+        if use_volume_heuristic:
+            center, radius = minimum_nsphere(mesh.mesh.vertices)
+            vr = Sphere(radius, center).volume / mesh.mesh.volume
+            branch_value = min(int(vr * volume_heuristic_ratio), branch)
+
+            key = mesh.name.split(":")[0]
+            if key in kwargs:
+                branch_value = int(kwargs[key] * branch_value)
 
         print(f"Link::Mesh: {mesh.name}\n  Target Spheres: {branch_value}")
 
