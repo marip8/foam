@@ -73,9 +73,9 @@ def spherize_mesh(
     if not check_valid_for_spherization(method, loaded_mesh):
         loaded_mesh = smooth_manifold(loaded_mesh, **process_kwargs)
 
-    if not check_valid_for_spherization(method, loaded_mesh):
-        decomposition = convex_decomposition(loaded_mesh)
-        loaded_mesh = concatenate([Trimesh(vertices=d['vertices'], faces=d['faces']) for d in decomposition])
+    # if not check_valid_for_spherization(method, loaded_mesh):
+    #     decomposition = convex_decomposition(loaded_mesh)
+    #     loaded_mesh = concatenate([Trimesh(vertices=d['vertices'], faces=d['faces']) for d in decomposition])
 
     try:
         spheres = compute_spheres(loaded_mesh, **spherization_kwargs)
